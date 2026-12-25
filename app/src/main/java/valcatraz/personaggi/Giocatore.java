@@ -5,35 +5,29 @@ import java.util.UUID;
 
 import valcatraz.inventario.Inventario;
 
-public class Giocatore {
+public class Giocatore extends Personaggio{
+
 
     private final static int VITA = 10;
-    private final UUID id;
-    private String name;
     private Inventario inventario;
     
-    
-    public Giocatore(String name) {
-        this.name = name;
-        this.id = UUID.randomUUID();
-        this.inventario = new Inventario();
+    public Giocatore(String name,int vita) {
+        super(name,VITA);
+        
+    }    
+
+
+    @Override
+    protected void mena() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'mena'");
     }
 
-
-    public static int getVita() {
-        return VITA;
+     @Override
+    protected void sposta() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'sposta'");
     }
-
-
-    public String getName() {
-        return name;
-    }
-
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
 
     public Inventario getInventario() {
         return inventario;
@@ -43,21 +37,17 @@ public class Giocatore {
     public void setInventario(Inventario inventario) {
         this.inventario = inventario;
     }
-
-    
-    public UUID getId() {
-        return id;
-    }    
+ 
 
     @Override
     public String toString() {
-        return "Giocatore [name=" + name + ", vita=" + VITA + "]";
+        return "Giocatore [name=" + this.getName() + ", vita=" + VITA + "]";
     }
 
 
     @Override
     public int hashCode(){
-        return Objects.hash(this.id);
+        return Objects.hash(this.getId());
     }
 
     @Override 
@@ -65,8 +55,13 @@ public class Giocatore {
         if(obj == null || this.getClass() != obj.getClass())
             return false;
         Giocatore other = (Giocatore) obj;
-        return this.id == other.getId();
+        return this.getId() == other.getId();
     }
+
+   
+
+
+    
 
     
     
