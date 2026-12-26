@@ -11,10 +11,10 @@ public class ElementoNaturale {
     private final String nome;
     private List<Materiale> materiali;
 
-    public ElementoNaturale(int vita, String nome) {
+    public ElementoNaturale(int vita, String nome,List<Materiale> materiali) {
         this.vita = vita;
         this.nome = nome;
-        this.materiali = new ArrayList<Materiale>();
+        this.materiali = materiali;
     }
 
     public void subisciDanno(int danno) {
@@ -33,6 +33,10 @@ public class ElementoNaturale {
 
     public String getNome() {
         return nome;
+    }
+
+    public List<Materiale> getMateriali() {
+        return materiali;
     }
 
     public List<Materiale> rilasciaMateriali() {
