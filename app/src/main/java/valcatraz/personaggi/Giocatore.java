@@ -3,7 +3,6 @@ package valcatraz.personaggi;
 import java.util.Objects;
 
 import valcatraz.inventario.Inventario;
-import valcatraz.posizioni.Direzione;
 import valcatraz.posizioni.Posizione;
 
 public class Giocatore extends Personaggio{
@@ -18,17 +17,9 @@ public class Giocatore extends Personaggio{
 
 
     @Override
-    protected void mena() {
+    public void mena() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'mena'");
-    }
-
-    @Override
-    protected void sposta(Direzione direzione) {
-        if(direzione != null){
-             Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
-             this.setPosizione(nuova);
-        }
     }
 
     public Inventario getInventario() {

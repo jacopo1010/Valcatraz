@@ -14,7 +14,7 @@ public class ElementoNaturale {
     public ElementoNaturale(int vita, String nome,List<Materiale> materiali) {
         this.vita = vita;
         this.nome = nome;
-        this.materiali = materiali;
+        this.materiali = new ArrayList<>(materiali);
     }
 
     public void subisciDanno(int danno) {

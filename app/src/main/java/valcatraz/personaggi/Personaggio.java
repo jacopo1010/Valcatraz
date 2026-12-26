@@ -21,7 +21,12 @@ public abstract class Personaggio {
 
     protected abstract void mena();
 
-    protected abstract void sposta(Direzione direzione);
+    public void sposta(Direzione direzione) {
+        if (direzione != null) {
+            Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
+            this.setPosizione(nuova);
+        }
+    }
 
     public UUID getId() {
         return id;
