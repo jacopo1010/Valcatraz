@@ -20,7 +20,7 @@ public class Posizione {
     }
 
     public Posizione creaNuovaPosizioneSpostata(Direzione direzione){
-        return new Posizione(direzione.getX(), direzione.getY());
+        return new Posizione(direzione.getX() + this.dx, direzione.getY()+this.dy);
     }
 
 
