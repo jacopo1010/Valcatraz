@@ -8,14 +8,14 @@ public abstract class Oggetto {
     private final UUID id;
     private String nome;
     private String descrizione;
-    private int numeroUtilizzi;
+    private int numeroUtilizziMax;
     
     
     public Oggetto(String nome, String descrizione, int numeroUtilizzi) {
         this.id = UUID.randomUUID();
         this.nome = nome;
         this.descrizione = descrizione;
-        this.numeroUtilizzi = numeroUtilizzi;
+        this.numeroUtilizziMax = numeroUtilizzi;
     }
 
 
@@ -45,13 +45,19 @@ public abstract class Oggetto {
 
 
     public int getNumeroUtilizzi() {
-        return numeroUtilizzi;
+        return numeroUtilizziMax;
     }
 
 
     public void setNumeroUtilizzi(int numeroUtilizzi) {
-        this.numeroUtilizzi = numeroUtilizzi;
+        this.numeroUtilizziMax = numeroUtilizzi;
     }
+
+
+    public boolean isRotto(){
+        return this.numeroUtilizziMax == 0;
+    }
+
     
      @Override
     public int hashCode(){
