@@ -22,7 +22,7 @@ public class Inventario {
         return oggetti;
     }
     
-    public boolean addOggetto(Oggetto oggetto){
+    public boolean aggiungiOggetto(Oggetto oggetto){
         if (this.oggetti.size() < 50) {
             return this.oggetti.add(oggetto);
         }
