@@ -20,7 +20,7 @@ public class Inventario {
     }
 
     public List<Oggetto> getOggetti() {
-        return Collections.unmodifiableList(this.getOggetti());
+        return Collections.unmodifiableList(this.oggetti);
     }
     
     public boolean aggiungiOggetto(Oggetto oggetto){
