@@ -12,7 +12,7 @@ public abstract class Attrezzo extends Oggetto {
     }
 
     
-    protected abstract void usaAttrezzo(ElementoNaturale elem);
+    public abstract void usaAttrezzo(ElementoNaturale elem);
 
     public int getDanno() {
         return danno;

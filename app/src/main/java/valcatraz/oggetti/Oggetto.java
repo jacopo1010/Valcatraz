@@ -49,8 +49,8 @@ public abstract class Oggetto {
     }
 
 
-    public void setNumeroUtilizzi(int numeroUtilizzi) {
-        this.numeroUtilizziMax = numeroUtilizzi;
+    public void subisciUsuraDaUtilizzo(int numeroUtilizzi) {
+        this.numeroUtilizziMax -= numeroUtilizzi;
     }
 
 
