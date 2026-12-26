@@ -1,6 +1,4 @@
-package valcatraz.terreno;
-
-import valcatraz.oggetti.Oggetto;
+package valcatraz.oggetti;
 
 public class Materiale extends Oggetto {
 

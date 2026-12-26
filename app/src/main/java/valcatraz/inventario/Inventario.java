@@ -1,6 +1,7 @@
 package valcatraz.inventario;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import valcatraz.oggetti.Oggetto;
@@ -19,11 +20,11 @@ public class Inventario {
     }
 
     public List<Oggetto> getOggetti() {
-        return oggetti;
+        return Collections.unmodifiableList(this.getOggetti());
     }
     
     public boolean aggiungiOggetto(Oggetto oggetto){
-        if (this.oggetti.size() < 50) {
+        if (this.oggetti.size() < NUM_MAX_OGGETTI) {
             return this.oggetti.add(oggetto);
         }
         return false;

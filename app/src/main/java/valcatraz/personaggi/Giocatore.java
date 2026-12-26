@@ -1,7 +1,6 @@
 package valcatraz.personaggi;
 
 import java.util.Objects;
-import java.util.UUID;
 
 import valcatraz.inventario.Inventario;
 
@@ -11,7 +10,7 @@ public class Giocatore extends Personaggio{
     private final static int VITA = 10;
     private Inventario inventario;
     
-    public Giocatore(String name,int vita) {
+    public Giocatore(String name) {
         super(name,VITA);
         this.inventario = new Inventario();
     }    
