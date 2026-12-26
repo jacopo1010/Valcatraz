@@ -4,16 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import valcatraz.oggetti.Materiale;
+import valcatraz.posizioni.Posizione;
 
 public class ElementoNaturale {
 
     private int vita;
     private final String nome;
     private List<Materiale> materiali;
+    private Posizione posizione;
 
-    public ElementoNaturale(int vita, String nome,List<Materiale> materiali) {
+    public ElementoNaturale(int vita, String nome,List<Materiale> materiali,Posizione posizione) {
         this.vita = vita;
         this.nome = nome;
+        this.posizione = posizione;
         this.materiali = new ArrayList<>(materiali);
     }
 
@@ -35,6 +38,9 @@ public class ElementoNaturale {
         return nome;
     }
 
+    public Posizione getPosizione() {
+        return posizione;
+    }
 
     public List<Materiale> rilasciaMateriali() {
         if (this.isDistrutto() == false)
