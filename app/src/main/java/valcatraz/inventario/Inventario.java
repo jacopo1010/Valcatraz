@@ -21,11 +21,13 @@ public class Inventario {
     public List<Oggetto> getOggetti() {
         return oggetti;
     }
-
-    public void setOggetti(List<Oggetto> oggetti) {
-        this.oggetti = oggetti;
+    
+    public boolean addOggetto(Oggetto oggetto){
+        if (this.oggetti.size() < 50) {
+            return this.oggetti.add(oggetto);
+        }
+        return false;
     }
-
     
 
 }
