@@ -14,12 +14,6 @@ public class Ascia extends Attrezzo {
         
     }
 
-    @Override
-    public void usaAttrezzo(ElementoNaturale elem) {
-        if(this.isRotto() == false){
-        this.subisciUsuraDaUtilizzo(1);
-        elem.subisciDanno(DANNO);
-        }
-    }
+   
 
 }

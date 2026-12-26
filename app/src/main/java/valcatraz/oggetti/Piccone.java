@@ -13,13 +13,7 @@ public class Piccone extends Attrezzo{
         super(NOME, DESCRIZIONE, NUM_UTILIZZI_MAX, DANNO);
     }
 
-    @Override
-    public void usaAttrezzo(ElementoNaturale elem) {
-        if(this.isRotto() == false){
-        this.subisciUsuraDaUtilizzo(1);
-        elem.subisciDanno(DANNO);
-        }
-    }
+   
     
 
     

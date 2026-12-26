@@ -12,7 +12,12 @@ public abstract class Attrezzo extends Oggetto {
     }
 
     
-    public abstract void usaAttrezzo(ElementoNaturale elem);
+    public void usaAttrezzo(ElementoNaturale elem){
+        if(this.isRotto() == false){
+        this.subisciUsuraDaUtilizzo(1);
+        elem.subisciDanno(this.danno);
+        }
+    }
 
     public int getDanno() {
         return danno;
