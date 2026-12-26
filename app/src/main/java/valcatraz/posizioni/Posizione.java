@@ -1,5 +1,7 @@
 package valcatraz.posizioni;
 
+import java.util.Objects;
+
 public class Posizione {
 
     public final int dx;
@@ -23,7 +25,20 @@ public class Posizione {
         return new Posizione(direzione.getX() + this.dx, direzione.getY()+this.dy);
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.dx,this.dy);
+    }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || getClass() != obj.getClass())
+            return false;
+        Posizione other = (Posizione) obj;
+        return this.dx == other.getDx() && this.dy == other.getDy();
+    }
+
+    
     
 
 }

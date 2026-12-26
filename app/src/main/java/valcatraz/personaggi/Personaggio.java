@@ -49,10 +49,6 @@ public abstract class Personaggio {
         return posizione;
     }
 
-    public void setPosizione(Posizione posizione) {
-        posizione = posizione;
-    }
-    
     
 
     

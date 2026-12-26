@@ -35,9 +35,6 @@ public class ElementoNaturale {
         return nome;
     }
 
-    public List<Materiale> getMateriali() {
-        return materiali;
-    }
 
     public List<Materiale> rilasciaMateriali() {
         if (this.isDistrutto() == false)
