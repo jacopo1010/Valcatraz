@@ -38,8 +38,8 @@ public class ElementoNaturale {
     public List<Materiale> rilasciaMateriali() {
         if (this.isDistrutto() == false)
             return new ArrayList<>();
-        List<Materiale> copia = new ArrayList<>();
-        copia = this.materiali;
+        List<Materiale> copia = new ArrayList<>(this.materiali);
+        this.materiali.clear();
         return copia;
     }
 
