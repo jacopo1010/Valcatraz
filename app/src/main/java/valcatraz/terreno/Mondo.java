@@ -27,8 +27,8 @@ public class Mondo {
         return true;
     }
 
-    public ElementoNaturale getElementoNaturale(Posizione posizione) {
-        return this.elementiNaturali.get(posizione);
+    public ElementoNaturale getElementoNaturale(ElementoNaturale elem) {
+        return this.elementiNaturali.get(elem.getPosizione());
     }
 
     public boolean aggiungiPersonaggio(Personaggio personaggio) {
@@ -42,15 +42,19 @@ public class Mondo {
         return true;
     }
 
-    public Personaggio getPersonaggio(Posizione posizione) {
-        return this.personaggi.get(posizione);
+    public Personaggio getPersonaggio(Personaggio personaggio) {
+        return this.personaggi.get(personaggio.getPosizione());
+    }
+
+    public boolean eliminaPersonaggio(Personaggio personaggio){
+        return this.personaggi.remove(personaggio.getPosizione(),personaggio);
     }
 
     public boolean isPosizioneOccupata(Posizione posizione) {
         if (this.elementiNaturali.containsKey(posizione) || this.personaggi.containsKey(posizione))
-            return false;
-        else
             return true;
+        else
+            return false;
     }
 
 }

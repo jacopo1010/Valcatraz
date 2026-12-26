@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import valcatraz.posizioni.Direzione;
 import valcatraz.posizioni.Posizione;
+import valcatraz.terreno.Mondo;
 
 public abstract class Personaggio {
 
@@ -11,12 +12,14 @@ public abstract class Personaggio {
     private String name;
     private int vita;
     private Posizione posizione;
+    private Mondo mondo;
 
-    public Personaggio(String name, int vita, Posizione posizione) {
+    public Personaggio(String name, int vita, Posizione posizione, Mondo mondo) {
         this.id = UUID.randomUUID();
         this.name = name;
         this.vita = vita;
         this.posizione = posizione;
+        this.mondo = mondo;
     }
 
     protected abstract void mena();
@@ -24,7 +27,14 @@ public abstract class Personaggio {
     public void sposta(Direzione direzione) {
         if (direzione != null) {
             Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
-            this.setPosizione(nuova);
+            if (this.mondo.isPosizioneOccupata(nuova) == false){
+                this.setPosizione(nuova);
+                /* prima lo elimino dalla map per aggiornare la map  */
+                this.mondo.eliminaPersonaggio(this);
+                this.mondo.aggiungiPersonaggio(this);
+            }else{
+                nuova = null;
+            }
         }
     }
 

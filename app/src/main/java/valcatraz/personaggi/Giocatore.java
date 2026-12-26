@@ -4,14 +4,15 @@ import java.util.Objects;
 
 import valcatraz.inventario.Inventario;
 import valcatraz.posizioni.Posizione;
+import valcatraz.terreno.Mondo;
 
 public class Giocatore extends Personaggio{
 
     private final static int VITA = 10;
     private Inventario inventario;
     
-    public Giocatore(String name,Posizione posizione) {
-        super(name,VITA,posizione);
+    public Giocatore(String name,Posizione posizione,Mondo mondo) {
+        super(name,VITA,posizione,mondo);
         this.inventario = new Inventario();
     }    
 
