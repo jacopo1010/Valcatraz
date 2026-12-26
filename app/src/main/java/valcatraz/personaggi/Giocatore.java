@@ -3,15 +3,16 @@ package valcatraz.personaggi;
 import java.util.Objects;
 
 import valcatraz.inventario.Inventario;
+import valcatraz.posizioni.Direzione;
+import valcatraz.posizioni.Posizione;
 
 public class Giocatore extends Personaggio{
-
 
     private final static int VITA = 10;
     private Inventario inventario;
     
-    public Giocatore(String name) {
-        super(name,VITA);
+    public Giocatore(String name,Posizione posizione) {
+        super(name,VITA,posizione);
         this.inventario = new Inventario();
     }    
 
@@ -23,7 +24,7 @@ public class Giocatore extends Personaggio{
     }
 
      @Override
-    protected void sposta() {
+    protected void sposta(Direzione direzione) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'sposta'");
     }
