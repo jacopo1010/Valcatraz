@@ -34,7 +34,7 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "valcatraz.App"
+    mainClass = "valcatraz.Valcatraz"
 }
 
 tasks.named<Test>("test") {

@@ -13,7 +13,7 @@ public class Giocatore extends Personaggio{
     
     public Giocatore(String name,int vita) {
         super(name,VITA);
-        
+        this.inventario = new Inventario();
     }    
 
 
@@ -55,7 +55,7 @@ public class Giocatore extends Personaggio{
         if(obj == null || this.getClass() != obj.getClass())
             return false;
         Giocatore other = (Giocatore) obj;
-        return this.getId() == other.getId();
+        return this.getId().equals(other.getId());
     }
 
    

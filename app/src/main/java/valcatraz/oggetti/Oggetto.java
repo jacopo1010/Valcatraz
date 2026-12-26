@@ -63,7 +63,7 @@ public abstract class Oggetto {
         if(obj == null || this.getClass() != obj.getClass())
             return false;
         Oggetto other = (Oggetto) obj;
-        return this.id == other.getId();
+        return this.id.equals(other.getId());
     }
 
     
