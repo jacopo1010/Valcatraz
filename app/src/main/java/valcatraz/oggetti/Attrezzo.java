@@ -1,5 +1,7 @@
 package valcatraz.oggetti;
 
+import valcatraz.terreno.ElementoNaturale;
+
 public abstract class Attrezzo extends Oggetto {
 
     private int danno;
@@ -10,7 +12,7 @@ public abstract class Attrezzo extends Oggetto {
     }
 
     
-    protected abstract void usaAttrezzo();
+    protected abstract void usaAttrezzo(ElementoNaturale elem);
 
     public int getDanno() {
         return danno;

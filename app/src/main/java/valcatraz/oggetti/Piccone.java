@@ -1,5 +1,7 @@
 package valcatraz.oggetti;
 
+import valcatraz.terreno.ElementoNaturale;
+
 public class Piccone extends Attrezzo{
 
     private static final String NOME = "Piccone";
@@ -14,8 +16,9 @@ public class Piccone extends Attrezzo{
     }
 
     @Override
-    protected void usaAttrezzo() {
+    public void usaAttrezzo(ElementoNaturale elem) {
         this.numVolteUsato++;
+        elem.subisciDanno(DANNO);
     }
 
 

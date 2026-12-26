@@ -1,11 +1,9 @@
 package valcatraz.terreno;
 
-import java.math.*;
-
 public class ElementoNaturale {
    
     private int vita;
-    private String nome;
+    private final String nome;
 
     public ElementoNaturale(int vita,String nome) {
         this.vita = vita;
@@ -26,17 +24,11 @@ public class ElementoNaturale {
         return vita;
     }
 
-    public void setVita(int vita) {
-        this.vita = vita;
-    }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
 
     
 }
