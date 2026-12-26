@@ -27,8 +27,8 @@ public class Mondo {
         return true;
     }
 
-    public ElementoNaturale getElementoNaturale(ElementoNaturale elem) {
-        return this.elementiNaturali.get(elem.getPosizione());
+    public ElementoNaturale getElementoNaturale(Posizione posizione) {
+        return this.elementiNaturali.get(posizione);
     }
 
     public boolean aggiungiPersonaggio(Personaggio personaggio) {
@@ -42,8 +42,8 @@ public class Mondo {
         return true;
     }
 
-    public Personaggio getPersonaggio(Personaggio personaggio) {
-        return this.personaggi.get(personaggio.getPosizione());
+    public Personaggio getPersonaggio(Posizione posizione) {
+        return this.personaggi.get(posizione);
     }
 
     public boolean eliminaPersonaggio(Personaggio personaggio){

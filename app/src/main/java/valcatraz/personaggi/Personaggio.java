@@ -24,18 +24,20 @@ public abstract class Personaggio {
 
     protected abstract void mena();
 
-    public void sposta(Direzione direzione) {
+    public boolean sposta(Direzione direzione) {
         if (direzione != null) {
             Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
             if (this.mondo.isPosizioneOccupata(nuova) == false){
-                this.setPosizione(nuova);
-                /* prima lo elimino dalla map per aggiornare la map  */
+                 /* prima lo elimino dalla map per aggiornare la map  */
                 this.mondo.eliminaPersonaggio(this);
+                this.setPosizione(nuova);
                 this.mondo.aggiungiPersonaggio(this);
+                return true;
             }else{
-                nuova = null;
+                return false;
             }
         }
+        return false;
     }
 
     public UUID getId() {
