@@ -1,6 +1,5 @@
 package valcatraz.oggetti;
 
-import valcatraz.terreno.ElementoNaturale;
 
 public class Ascia extends Attrezzo {
 
