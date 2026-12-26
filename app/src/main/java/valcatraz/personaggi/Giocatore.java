@@ -23,10 +23,12 @@ public class Giocatore extends Personaggio{
         throw new UnsupportedOperationException("Unimplemented method 'mena'");
     }
 
-     @Override
+    @Override
     protected void sposta(Direzione direzione) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'sposta'");
+        if(direzione != null){
+             Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
+             this.setPosizione(nuova);
+        }
     }
 
     public Inventario getInventario() {

@@ -11,8 +11,8 @@ public abstract class Personaggio {
     private String name;
     private int vita;
     private Posizione posizione;
-   
-    public Personaggio(String name,int vita,Posizione posizione) {
+
+    public Personaggio(String name, int vita, Posizione posizione) {
         this.id = UUID.randomUUID();
         this.name = name;
         this.vita = vita;
@@ -35,11 +35,9 @@ public abstract class Personaggio {
         this.name = name;
     }
 
-
     public int getVita() {
         return vita;
     }
-
 
     public void setVita(int vita) {
         this.vita = vita;
@@ -49,8 +47,8 @@ public abstract class Personaggio {
         return posizione;
     }
 
-    
+    public void setPosizione(Posizione posizione) {
+        this.posizione = posizione;
+    }
 
-    
-    
 }
