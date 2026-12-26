@@ -15,30 +15,42 @@ public class Mondo {
         this.personaggi = new HashMap<>();
         this.elementiNaturali = new HashMap<>();
     }
-    
-    public boolean aggiungiElementoNaturale(ElementoNaturale elem){
-        /* se la casella nel mondo è libera (non c'è nessun elemento allora lo posiziono) */
-         if(this.elementiNaturali.containsKey(elem.getPosizione()) || this.personaggi.containsKey(elem.getPosizione()))
+
+    public boolean aggiungiElementoNaturale(ElementoNaturale elem) {
+        /*
+         * se la casella nel mondo è libera (non c'è nessun elemento allora lo
+         * posiziono)
+         */
+        if (this.isPosizioneOccupata(elem.getPosizione()))
             return false;
         this.elementiNaturali.put(elem.getPosizione(), elem);
         return true;
     }
-    
-    public ElementoNaturale getElementoNaturale(Posizione posizione){
+
+    public ElementoNaturale getElementoNaturale(Posizione posizione) {
         return this.elementiNaturali.get(posizione);
     }
-    
-     public boolean aggiungiPersonaggio(Personaggio personaggio){
-        /* se la casella nel mondo è libera (non c'è nessun elemento allora lo posiziono) stesso ragionamento di prima */
-         if(this.elementiNaturali.containsKey(personaggio.getPosizione()) || this.personaggi.containsKey(personaggio.getPosizione()))
+
+    public boolean aggiungiPersonaggio(Personaggio personaggio) {
+        /*
+         * se la casella nel mondo è libera (non c'è nessun elemento allora lo
+         * posiziono) stesso ragionamento di prima
+         */
+        if (this.isPosizioneOccupata(personaggio.getPosizione()))
             return false;
         this.personaggi.put(personaggio.getPosizione(), personaggio);
         return true;
     }
-    
-    public Personaggio getPersonaggio(Posizione posizione){
+
+    public Personaggio getPersonaggio(Posizione posizione) {
         return this.personaggi.get(posizione);
     }
-    
+
+    public boolean isPosizioneOccupata(Posizione posizione) {
+        if (this.elementiNaturali.containsKey(posizione) || this.personaggi.containsKey(posizione))
+            return false;
+        else
+            return true;
+    }
 
 }

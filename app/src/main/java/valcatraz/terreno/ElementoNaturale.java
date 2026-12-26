@@ -10,8 +10,9 @@ public class ElementoNaturale {
 
     private int vita;
     private final String nome;
+    private final Posizione posizione;
     private List<Materiale> materiali;
-    private Posizione posizione;
+    
 
     public ElementoNaturale(int vita, String nome,List<Materiale> materiali,Posizione posizione) {
         this.vita = vita;
