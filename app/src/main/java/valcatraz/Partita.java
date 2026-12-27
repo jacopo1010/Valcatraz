@@ -2,6 +2,7 @@ package valcatraz;
 
 import java.time.LocalDateTime;
 
+import valcatraz.personaggi.Personaggio;
 import valcatraz.terreno.Mondo;
 
 public class Partita {
@@ -19,10 +20,17 @@ public class Partita {
     }
 
 
+    public boolean giocatoreIsVivo() {
+        Personaggio player = this.mondo.getPlayer();
+        if(player == null){
+            throw new NullPointerException();
+        }
+        return player.getVita() == 0;
+    }
+
     public boolean isFinished() {
         return isFinished;
     }
-
 
     public void setFinished(boolean isFinished) {
         this.isFinished = isFinished;
@@ -47,6 +55,12 @@ public class Partita {
     public void setMondo(Mondo mondo) {
         this.mondo = mondo;
     }
+
+
+    
+
+
+   
     
     
 

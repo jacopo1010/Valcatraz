@@ -3,6 +3,9 @@
  */
 package valcatraz;
 
+import valcatraz.comandi.Comando;
+import valcatraz.comandi.FabbricaDiComandi;
+import valcatraz.comandi.FabbricaDiComandiImpl;
 import valcatraz.io.*;
 
 public class Valcatraz {
@@ -15,15 +18,24 @@ public class Valcatraz {
         this.partita = new Partita();
     }
 
-    public void play() {
+    public void play() throws Exception {
+        String inputUtente = null;
         do {
-            System.out.println("inserisci parola: ");
-            String input = this.io.getInput();
-            if (input.trim().toLowerCase().equals("fine")) {
-                this.partita.setFinished(true);
-            }
-            this.io.stampaMessaggio("La parola inserita è: " + input);
-        } while (this.partita.isFinished() == false);
+            this.io.stampaMessaggio("caro player inserisca un comando! ");
+            inputUtente = this.io.getInput();
+        } while (controllaIstruzione(inputUtente));
+    }
+
+    private boolean controllaIstruzione(String input) throws Exception {
+        FabbricaDiComandi factory = new FabbricaDiComandiImpl();
+        Comando comando = factory.costruisciComando(input, this.io);
+        if (comando != null)
+            comando.esegui(this.partita);
+        if (!this.partita.giocatoreIsVivo()) {
+            this.io.stampaMessaggio("Hai esaurito la vita...");
+            partita.setFinished(true);
+        }
+        return this.partita.isFinished();
     }
 
     public IO getIo() {
@@ -34,7 +46,7 @@ public class Valcatraz {
         this.io = io;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Valcatraz valcatraz = new Valcatraz();
         valcatraz.play();
     }

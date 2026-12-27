@@ -3,6 +3,7 @@ package valcatraz.terreno;
 import java.util.HashMap;
 import java.util.Map;
 
+import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.posizioni.Posizione;
 
@@ -46,8 +47,17 @@ public class Mondo {
         return this.personaggi.get(posizione);
     }
 
-    public boolean eliminaPersonaggio(Personaggio personaggio){
-        return this.personaggi.remove(personaggio.getPosizione(),personaggio);
+    public Personaggio getPlayer() {
+        for (Personaggio p : this.personaggi.values()) {
+            if (p instanceof Giocatore) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public boolean eliminaPersonaggio(Personaggio personaggio) {
+        return this.personaggi.remove(personaggio.getPosizione(), personaggio);
     }
 
     public boolean isPosizioneOccupata(Posizione posizione) {
