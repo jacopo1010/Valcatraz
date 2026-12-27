@@ -10,7 +10,7 @@ import valcatraz.io.*;
 
 public class Valcatraz {
 
-    private IO io;
+    private final IO io;
     private Partita partita;
 
     public Valcatraz() {
@@ -23,7 +23,7 @@ public class Valcatraz {
         do {
             this.io.stampaMessaggio("caro player inserisca un comando! ");
             inputUtente = this.io.getInput();
-        } while (controllaIstruzione(inputUtente));
+        } while (controllaIstruzione(inputUtente) == false);
     }
 
     private boolean controllaIstruzione(String input) throws Exception {
@@ -40,10 +40,6 @@ public class Valcatraz {
 
     public IO getIo() {
         return io;
-    }
-
-    public void setIo(IO io) {
-        this.io = io;
     }
 
     public static void main(String[] args) throws Exception {

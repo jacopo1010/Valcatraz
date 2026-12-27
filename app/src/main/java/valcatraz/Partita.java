@@ -25,7 +25,7 @@ public class Partita {
         if(player == null){
             throw new NullPointerException();
         }
-        return player.getVita() == 0;
+        return player.getVita() != 0;
     }
 
     public boolean isFinished() {

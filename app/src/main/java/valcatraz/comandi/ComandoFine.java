@@ -17,8 +17,8 @@ public class ComandoFine implements Comando{
 
     @Override
     public void esegui(Partita partita) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'esegui'");
+        partita.setFinished(true);
+        io.stampaMessaggio("Hai terminato la partita!");
     }
 
 

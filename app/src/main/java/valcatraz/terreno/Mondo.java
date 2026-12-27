@@ -1,8 +1,10 @@
 package valcatraz.terreno;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+import valcatraz.oggetti.Materiale;
 import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.posizioni.Posizione;
@@ -15,6 +17,15 @@ public class Mondo {
     public Mondo() {
         this.personaggi = new HashMap<>();
         this.elementiNaturali = new HashMap<>();
+        this.create();
+    }
+
+    private void create(){
+        Personaggio player = new Giocatore("player", new Posizione(0, 0),this);
+        List<Materiale> materiali = List.of(new Materiale("legno", "legno di quercia"),new Materiale("legno", "legno di quercia"));
+        ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2));
+        this.aggiungiElementoNaturale(albero);
+        this.aggiungiPersonaggio(player);
     }
 
     public boolean aggiungiElementoNaturale(ElementoNaturale elem) {
