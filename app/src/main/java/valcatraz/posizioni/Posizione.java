@@ -38,6 +38,12 @@ public class Posizione {
         return this.dx == other.getDx() && this.dy == other.getDy();
     }
 
+    @Override
+    public String toString() {
+        return "Posizione [dx=" + dx + ", dy=" + dy + "]";
+    }
+    
+    
     
     
 
