@@ -22,14 +22,32 @@ public class ComandoVai implements Comando {
     @Override
     public void esegui(Partita partita) {
         Personaggio player = partita.getMondo().getPlayer();
-        if (this.parametro.trim().toLowerCase().equals("nord")) {
-            player.sposta(Direzione.NORD);
+        if (this.parametro == null || this.parametro.isEmpty()) {
+            this.io.stampaMessaggio("parametro non valido");
+        } else if (this.parametro.trim().toLowerCase().equals("nord")) {
+            if (player.sposta(Direzione.NORD)) {
+                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
+                        + player.getPosizione().toString());
+            }
+            io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
         } else if (this.parametro.trim().toLowerCase().equals("sud")) {
-            player.sposta(Direzione.SUD);
+            if (player.sposta(Direzione.SUD)) {
+                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
+                        + player.getPosizione().toString());
+            }
+            io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
         } else if (this.parametro.trim().toLowerCase().equals("est")) {
-            player.sposta(Direzione.EST);
-        } else {
-            player.sposta(Direzione.OVEST);
+            if (player.sposta(Direzione.EST)) {
+                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
+                        + player.getPosizione().toString());
+            }
+            io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
+        } else if (this.parametro.trim().toLowerCase().equals("ovest")) {
+            if (player.sposta(Direzione.SUD)) {
+                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
+                        + player.getPosizione().toString());
+            }
+            io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
         }
     }
 
