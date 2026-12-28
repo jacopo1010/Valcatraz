@@ -2,6 +2,7 @@ package valcatraz;
 
 import java.time.LocalDateTime;
 
+import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.terreno.Mondo;
 
@@ -21,7 +22,7 @@ public class Partita {
 
 
     public boolean giocatoreIsVivo() {
-        Personaggio player = this.mondo.getPlayer();
+        Giocatore player = this.mondo.getPlayer();
         if(player == null){
             throw new NullPointerException();
         }

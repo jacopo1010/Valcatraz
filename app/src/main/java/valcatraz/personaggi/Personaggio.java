@@ -22,7 +22,7 @@ public abstract class Personaggio {
         this.mondo = mondo;
     }
 
-    protected abstract void mena();
+    protected abstract void mena(Direzione direzione);
 
     public boolean sposta(Direzione direzione) {
         if (direzione != null) {

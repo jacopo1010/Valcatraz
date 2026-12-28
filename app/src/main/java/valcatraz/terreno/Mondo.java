@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import valcatraz.oggetti.Ascia;
+import valcatraz.oggetti.Attrezzo;
 import valcatraz.oggetti.Materiale;
 import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
@@ -21,7 +23,9 @@ public class Mondo {
     }
 
     private void create(){
-        Personaggio player = new Giocatore("player", new Posizione(0, 0),this);
+        Attrezzo ascia = new Ascia();
+        Giocatore player = new Giocatore("player", new Posizione(0, 0),this);
+        player.setAttrezzoInMano(ascia);
         List<Materiale> materiali = List.of(new Materiale("legno", "legno di quercia"),new Materiale("legno", "legno di quercia"));
         ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2));
         this.aggiungiElementoNaturale(albero);
@@ -43,6 +47,10 @@ public class Mondo {
         return this.elementiNaturali.get(posizione);
     }
 
+    public void eliminaElementiNaturali(ElementoNaturale elem){
+         this.elementiNaturali.remove(elem.getPosizione());
+    }
+
     public boolean aggiungiPersonaggio(Personaggio personaggio) {
         /*
          * se la casella nel mondo è libera (non c'è nessun elemento allora lo
@@ -58,10 +66,10 @@ public class Mondo {
         return this.personaggi.get(posizione);
     }
 
-    public Personaggio getPlayer() {
+    public Giocatore getPlayer() {
         for (Personaggio p : this.personaggi.values()) {
             if (p instanceof Giocatore) {
-                return p;
+                return (Giocatore) p;
             }
         }
         return null;
