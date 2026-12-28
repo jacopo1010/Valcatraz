@@ -32,7 +32,9 @@ public class Giocatore extends Personaggio {
 
     @Override
     public void mena(Direzione direzione) {
-        
+        /* 1) Ora prima calcolo la nuova posizione */
+        Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
+        /* 2) chiedo al  */
     }
 
     public Attrezzo getAttrezzoInMano() {
