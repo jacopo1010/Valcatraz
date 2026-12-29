@@ -40,6 +40,12 @@ public abstract class Personaggio {
         return false;
     }
 
+    public void subisciDanno(int danno){
+        this.vita -= danno;
+        if(this.vita < 0)
+            this.vita = 0;
+    }
+
     public UUID getId() {
         return id;
     }
@@ -66,6 +72,14 @@ public abstract class Personaggio {
 
     public void setPosizione(Posizione posizione) {
         this.posizione = posizione;
+    }
+
+    public Mondo getMondo() {
+        return mondo;
+    }
+
+    public void setMondo(Mondo mondo) {
+        this.mondo = mondo;
     }
 
 }

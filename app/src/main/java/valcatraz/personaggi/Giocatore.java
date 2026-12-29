@@ -6,6 +6,7 @@ import valcatraz.inventario.Inventario;
 import valcatraz.oggetti.Attrezzo;
 import valcatraz.posizioni.Direzione;
 import valcatraz.posizioni.Posizione;
+import valcatraz.terreno.ElementoNaturale;
 import valcatraz.terreno.Mondo;
 
 public class Giocatore extends Personaggio {
@@ -20,8 +21,8 @@ public class Giocatore extends Personaggio {
      * @param posizione
      * @param mondo
      * 
-     * pongo attrezzoInMano = null poiché all'inizio di una partita
-     * il player non ha nulla!
+     *                  pongo attrezzoInMano = null poiché all'inizio di una partita
+     *                  il player non ha nulla!
      */
 
     public Giocatore(String name, Posizione posizione, Mondo mondo) {
@@ -34,7 +35,28 @@ public class Giocatore extends Personaggio {
     public void mena(Direzione direzione) {
         /* 1) Ora prima calcolo la nuova posizione */
         Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
-        /* 2) chiedo al  */
+        /* 2) chiedo al mondo se la posizione è occupata effettivamente da qualcuno */
+        if (this.getMondo().isPosizioneOccupata(nuova)) {
+            /*
+             * 3) cerco di capire se la posizione è occupata da un personaggio o un elemento
+             * naturale
+             */
+            Personaggio p = this.getMondo().getPersonaggio(nuova);
+            ElementoNaturale elem = this.getMondo().getElementoNaturale(nuova);
+            if (p != null && elem == null) {
+                if (this.attrezzoInMano == null) {
+                    p.subisciDanno(1);
+                } else {
+                    p.subisciDanno(this.attrezzoInMano.getDanno());
+                }
+            } else {
+                if (this.attrezzoInMano == null) {
+                    elem.subisciDanno(1);
+                } else {
+                    elem.subisciDanno(this.attrezzoInMano.getDanno());
+                }
+            }
+        }
     }
 
     public Attrezzo getAttrezzoInMano() {
