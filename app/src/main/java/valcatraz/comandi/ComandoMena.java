@@ -26,27 +26,31 @@ public class ComandoMena implements Comando {
     public void esegui(Partita partita) {
         Giocatore player = partita.getMondo().getPlayer();
         Direzione d = TraduttoreDiDirezioni.traduciDirezione(this.parametro);
-        /* 1) Ora prima calcolo la nuova posizione */
-        Posizione nuova = player.getPosizione().creaNuovaPosizioneSpostata(d);
-        /* 2) chiedo al mondo se la posizione è occupata effettivamente da qualcuno */
-        if (partita.getMondo().isPosizioneOccupata(nuova)) {
-            /*
-             * 3) cerco di capire se la posizione è occupata da un personaggio o un elemento
-             * naturale
-             */
-            Personaggio p = partita.getMondo().getPersonaggio(nuova);
-            ElementoNaturale elem = partita.getMondo().getElementoNaturale(nuova);
-            if (p != null && elem == null) {
-                Personaggio menato = player.mena(p);
-                if (menato != null)
-                    this.io.stampaMessaggio(
-                            "hai picchiato: " + menato.getName() + " ora la sua vita sta a: " + menato.getVita());
-            } else {
-                ElementoNaturale menato = player.mena(elem);
-                if (menato != null)
-                    this.io.stampaMessaggio(
-                            "hai picchiato: " + menato.getNome() + " ora la sua vita sta a: " + menato.getVita());
+        if (d != null) {
+            /* 1) Ora prima calcolo la nuova posizione */
+            Posizione nuova = player.getPosizione().creaNuovaPosizioneSpostata(d);
+            /* 2) chiedo al mondo se la posizione è occupata effettivamente da qualcuno */
+            if (partita.getMondo().isPosizioneOccupata(nuova)) {
+                /*
+                 * 3) cerco di capire se la posizione è occupata da un personaggio o un elemento
+                 * naturale
+                 */
+                Personaggio p = partita.getMondo().getPersonaggio(nuova);
+                ElementoNaturale elem = partita.getMondo().getElementoNaturale(nuova);
+                if (p != null && elem == null) {
+                    Personaggio menato = player.mena(p);
+                    if (menato != null)
+                        this.io.stampaMessaggio(
+                                "hai picchiato: " + menato.getName() + " ora la sua vita sta a: " + menato.getVita());
+                } else {
+                    ElementoNaturale menato = player.mena(elem);
+                    if (menato != null)
+                        this.io.stampaMessaggio(
+                                "hai picchiato: " + menato.getNome() + " ora la sua vita sta a: " + menato.getVita());
+                }
             }
+        }else{
+            this.io.stampaMessaggio("parametro errato!");
         }
     }
 
