@@ -44,10 +44,15 @@ public class ComandoMena implements Comando {
                                 "hai picchiato: " + menato.getName() + " ora la sua vita sta a: " + menato.getVita());
                 } else {
                     ElementoNaturale menato = player.mena(elem);
-                    if (menato != null)
+                    if (menato != null){
                         this.io.stampaMessaggio(
                                 "hai picchiato: " + menato.getNome() + " ora la sua vita sta a: " + menato.getVita());
+                                if(menato.getVita() == 0)
+                                    this.io.stampaMessaggio("hai distrutto: " + menato.getNome() + " controlla se ha rilasciato qualcosa!");
+                    } 
                 }
+            }else{
+                this.io.stampaMessaggio("Non c'è nulla da colpire in questa direzione!");
             }
         }else{
             this.io.stampaMessaggio("parametro errato!");

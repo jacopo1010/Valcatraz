@@ -23,8 +23,10 @@ public class ElementoNaturale {
 
     public void subisciDanno(int danno) {
         this.vita -= danno;
-        if (this.vita < 0)
+        if (this.vita < 0){
             this.vita = 0;
+            this.rilasciaMateriali();
+        }
     }
 
     public boolean isDistrutto() {
@@ -43,7 +45,7 @@ public class ElementoNaturale {
         return posizione;
     }
 
-    public List<Materiale> rilasciaMateriali() {
+    private List<Materiale> rilasciaMateriali() {
         if (this.isDistrutto() == false)
             return new ArrayList<>();
         List<Materiale> copia = new ArrayList<>(this.materiali);
