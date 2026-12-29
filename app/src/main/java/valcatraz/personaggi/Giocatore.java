@@ -32,31 +32,29 @@ public class Giocatore extends Personaggio {
     }
 
     @Override
-    public void mena(Direzione direzione) {
-        /* 1) Ora prima calcolo la nuova posizione */
-        Posizione nuova = this.getPosizione().creaNuovaPosizioneSpostata(direzione);
-        /* 2) chiedo al mondo se la posizione è occupata effettivamente da qualcuno */
-        if (this.getMondo().isPosizioneOccupata(nuova)) {
-            /*
-             * 3) cerco di capire se la posizione è occupata da un personaggio o un elemento
-             * naturale
-             */
-            Personaggio p = this.getMondo().getPersonaggio(nuova);
-            ElementoNaturale elem = this.getMondo().getElementoNaturale(nuova);
-            if (p != null && elem == null) {
-                if (this.attrezzoInMano == null) {
-                    p.subisciDanno(1);
-                } else {
-                    p.subisciDanno(this.attrezzoInMano.getDanno());
-                }
+    public ElementoNaturale mena(ElementoNaturale elementoNaturale) {
+        if (elementoNaturale != null) {
+            if (this.attrezzoInMano == null) {
+                elementoNaturale.subisciDanno(1);
             } else {
-                if (this.attrezzoInMano == null) {
-                    elem.subisciDanno(1);
-                } else {
-                    elem.subisciDanno(this.attrezzoInMano.getDanno());
-                }
+                elementoNaturale.subisciDanno(this.attrezzoInMano.getDanno());
             }
+            return elementoNaturale;
         }
+        return null;
+    }
+
+    @Override
+    public Personaggio mena(Personaggio personaggio) {
+        if (personaggio != null) {
+            if (this.attrezzoInMano == null) {
+                personaggio.subisciDanno(1);
+            } else {
+                personaggio.subisciDanno(this.attrezzoInMano.getDanno());
+            }
+            return personaggio;
+        }
+        return null;
     }
 
     public Attrezzo getAttrezzoInMano() {

@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import valcatraz.posizioni.Direzione;
 import valcatraz.posizioni.Posizione;
+import valcatraz.terreno.ElementoNaturale;
 import valcatraz.terreno.Mondo;
 
 public abstract class Personaggio {
@@ -22,7 +23,9 @@ public abstract class Personaggio {
         this.mondo = mondo;
     }
 
-    protected abstract void mena(Direzione direzione);
+    protected abstract ElementoNaturale mena(ElementoNaturale elem);
+
+    protected abstract Personaggio mena(Personaggio personaggio);
 
     public boolean sposta(Direzione direzione) {
         if (direzione != null) {
@@ -81,5 +84,7 @@ public abstract class Personaggio {
     public void setMondo(Mondo mondo) {
         this.mondo = mondo;
     }
+
+   
 
 }

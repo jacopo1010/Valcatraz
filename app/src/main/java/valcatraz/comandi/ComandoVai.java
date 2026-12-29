@@ -4,7 +4,8 @@ import valcatraz.Partita;
 import valcatraz.io.IO;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.posizioni.Direzione;
-
+import valcatraz.posizioni.Posizione;
+import valcatraz.utils.TraduttoreDiDirezioni;
 
 /**
  * ComandoVai
@@ -22,35 +23,16 @@ public class ComandoVai implements Comando {
     @Override
     public void esegui(Partita partita) {
         Personaggio player = partita.getMondo().getPlayer();
-        if (this.parametro == null || this.parametro.isEmpty()) {
+        Direzione d = TraduttoreDiDirezioni.traduciDirezione(this.parametro);
+        if (d == null) {
             this.io.stampaMessaggio("parametro non valido");
-        } else if (this.parametro.trim().toLowerCase().equals("nord")) {
-            if (player.sposta(Direzione.NORD)) {
-                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
-                        + player.getPosizione().toString());
-            } else {
-                io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
-            }
-        } else if (this.parametro.trim().toLowerCase().equals("sud")) {
-            if (player.sposta(Direzione.SUD)) {
-                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
-                        + player.getPosizione().toString());
-            } else {
-                io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
-            }
-        } else if (this.parametro.trim().toLowerCase().equals("est")) {
-            if (player.sposta(Direzione.EST)) {
-                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
-                        + player.getPosizione().toString());
-            } else {
-                io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
-            }
-        } else if (this.parametro.trim().toLowerCase().equals("ovest")) {
-            if (player.sposta(Direzione.OVEST)) {
-                io.stampaMessaggio("Congratulazioni ti sei spostato! la tua nuova posizione è: "
-                        + player.getPosizione().toString());
-            } else {
-                io.stampaMessaggio("spostamento vietato c'è un ostacolo prova un altra direzione!");
+        } else {
+            Posizione nuova = player.getPosizione().creaNuovaPosizioneSpostata(d);
+            if(!partita.getMondo().isPosizioneOccupata(nuova)){
+               player.sposta(d);
+               this.io.stampaMessaggio("Spostamento eseguito ora ti trovi in: " + player.getPosizione().toString());
+            }else{
+                this.io.stampaMessaggio("Spostamento non valido hai un ostacolo davanti a te!");
             }
         }
     }
