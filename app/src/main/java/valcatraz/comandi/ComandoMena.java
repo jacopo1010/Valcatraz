@@ -42,21 +42,31 @@ public class ComandoMena implements Comando {
                     if (menato != null)
                         this.io.stampaMessaggio(
                                 "hai picchiato: " + menato.getName() + " ora la sua vita sta a: " + menato.getVita());
+                    if (menato.getVita() == 0) {
+                        partita.getMondo().eliminaPersonaggio(p);
+                        this.io.stampaMessaggio(
+                                "hai ucciso: " + menato.getName() + " controlla se ha rilasciato qualcosa!");
+                    }
                 } else {
                     ElementoNaturale menato = player.mena(elem);
-                    if (menato != null){
+                    if (menato != null) {
                         this.io.stampaMessaggio(
                                 "hai picchiato: " + menato.getNome() + " ora la sua vita sta a: " + menato.getVita());
-                                if(menato.getVita() == 0)
-                                    this.io.stampaMessaggio("hai distrutto: " + menato.getNome() + " controlla se ha rilasciato qualcosa!");
-                    } 
+                        if (menato.getVita() == 0) {
+                            partita.getMondo().eliminaElementiNaturali(menato);
+                            this.io.stampaMessaggio(
+                                    "hai distrutto: " + menato.getNome() + " controlla se ha rilasciato qualcosa!");
+                        }
+                    }
                 }
-            }else{
+            } else {
                 this.io.stampaMessaggio("Non c'è nulla da colpire in questa direzione!");
             }
-        }else{
+        } else {
             this.io.stampaMessaggio("parametro errato!");
         }
     }
+
+    
 
 }

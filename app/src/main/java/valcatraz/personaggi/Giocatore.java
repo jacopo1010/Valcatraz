@@ -35,7 +35,9 @@ public class Giocatore extends Personaggio {
         if (elementoNaturale != null) {
             if (this.attrezzoInMano == null) {
                 elementoNaturale.subisciDanno(1);
-                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
+            } else if (this.attrezzoInMano.isRotto()) {
+                this.inventario.removeOggetto(attrezzoInMano);
+                this.attrezzoInMano = null;
             } else {
                 elementoNaturale.subisciDanno(this.attrezzoInMano.getDanno());
                 this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
@@ -50,7 +52,9 @@ public class Giocatore extends Personaggio {
         if (personaggio != null) {
             if (this.attrezzoInMano == null) {
                 personaggio.subisciDanno(1);
-                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
+            } else if (this.attrezzoInMano.isRotto()) {
+                this.inventario.removeOggetto(attrezzoInMano);
+                this.attrezzoInMano = null;
             } else {
                 personaggio.subisciDanno(this.attrezzoInMano.getDanno());
                 this.attrezzoInMano.subisciUsuraDaUtilizzo(1);

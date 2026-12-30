@@ -35,6 +35,10 @@ public class Inventario {
             return false;
         return this.oggetti.addAll(oggetti);
     }
+
+    public boolean removeOggetto(Oggetto oggetto){
+        return this.oggetti.remove(oggetto);
+    }
     
 
 }
