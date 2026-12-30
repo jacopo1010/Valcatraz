@@ -47,10 +47,13 @@ public class ElementoNaturale {
     }
 
     public List<Materiale> rilasciaMateriali() {
+        if(isDistrutto()){
         List<Materiale> copia = new ArrayList<>(this.materiali);
         this.materiali.clear();
         this.mondo.aggiungiMateriali(copia);
         return copia;
+        }
+        return null;
     }
 
     public Mondo getMondo() {

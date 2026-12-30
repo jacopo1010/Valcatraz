@@ -59,7 +59,7 @@ public class ComandoMena implements Comando {
                             List<Materiale> rilasciati = menato.rilasciaMateriali();
                             partita.getMondo().eliminaElementiNaturali(menato);
                             this.io.stampaMessaggio(
-                                    "hai distrutto: " + menato.getNome() + " che ha rilasciato: " + rilasciati.forEach(Materiale::toString));
+                                    "hai distrutto: " + menato.getNome() + " che ha rilasciato: " + rilasciati);
                         }
                     }
                 }
