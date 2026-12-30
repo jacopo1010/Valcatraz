@@ -27,7 +27,6 @@ public class ElementoNaturale {
         this.vita -= danno;
         if (this.vita < 0 || this.isDistrutto()){
             this.vita = 0;
-            this.rilasciaMateriali();
         }
     }
 
@@ -47,10 +46,11 @@ public class ElementoNaturale {
         return posizione;
     }
 
-    private void rilasciaMateriali() {
+    public List<Materiale> rilasciaMateriali() {
         List<Materiale> copia = new ArrayList<>(this.materiali);
         this.materiali.clear();
         this.mondo.aggiungiMateriali(copia);
+        return copia;
     }
 
     public Mondo getMondo() {

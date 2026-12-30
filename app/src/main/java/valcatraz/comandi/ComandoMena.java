@@ -1,7 +1,10 @@
 package valcatraz.comandi;
 
+import java.util.List;
+
 import valcatraz.Partita;
 import valcatraz.io.IO;
+import valcatraz.oggetti.Materiale;
 import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.posizioni.Direzione;
@@ -53,9 +56,10 @@ public class ComandoMena implements Comando {
                         this.io.stampaMessaggio(
                                 "hai picchiato: " + menato.getNome() + " ora la sua vita sta a: " + menato.getVita());
                         if (menato.getVita() == 0) {
+                            List<Materiale> rilasciati = menato.rilasciaMateriali();
                             partita.getMondo().eliminaElementiNaturali(menato);
                             this.io.stampaMessaggio(
-                                    "hai distrutto: " + menato.getNome() + " controlla se ha rilasciato qualcosa!");
+                                    "hai distrutto: " + menato.getNome() + " che ha rilasciato: " + rilasciati.forEach(Materiale::toString));
                         }
                     }
                 }
