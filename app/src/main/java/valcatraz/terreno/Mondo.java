@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
+
 
 import valcatraz.oggetti.Ascia;
 import valcatraz.oggetti.Attrezzo;
@@ -101,14 +101,15 @@ public class Mondo {
             if (this.materiali.containsKey(caduto.getNome())) {
                 this.materiali.get(caduto.getNome()).add(caduto);
             } else {
-                List<Oggetto> nuovi = new ArrayList<>(caduti);
+                List<Oggetto> nuovi = new ArrayList<>();
+                nuovi.add(caduto);
                 this.materiali.put(caduto.getNome(), nuovi);
             }
         }
     }
 
     public boolean rimuoviOggetti(List<? extends Oggetto> materiali) {
-        if (!materiali.isEmpty() || materiali != null) {
+        if (!materiali.isEmpty() && materiali != null) {
             for (Oggetto oggetto : materiali) {
                 return this.materiali.remove(oggetto.getNome(), materiali);
             }
