@@ -53,7 +53,7 @@ public class ElementoNaturale {
         this.mondo.aggiungiMateriali(copia);
         return copia;
         }
-        return null;
+        return new ArrayList<>();
     }
 
     public Mondo getMondo() {
