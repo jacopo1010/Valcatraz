@@ -12,6 +12,14 @@ There is no "house" in the code: there are only pieces (a wall, a door, a floor)
 
 It is not meant to be a finished product. It will have very few blocks, items and creatures, just enough to give the idea. What matters is that adding or removing one should be easy.
 
+## A project to learn from
+
+Valcatraz is also meant to be an example and a guide for anyone studying software design. Patterns are often explained with tiny examples that have nothing to do with each other: here you can see them working together in the same project, each one solving a real problem of the game.
+
+It is built in small steps, and the commit history is part of the guide: it shows the first attempts, the mistakes and the refactoring that followed, not just the final result.
+
+The goal is to show that something simple, if well designed, can become something nice.
+
 ## My Approach
 
 - **Layer by layer.** First the basic logic, playable from the terminal. Everything else is built on top of it.
