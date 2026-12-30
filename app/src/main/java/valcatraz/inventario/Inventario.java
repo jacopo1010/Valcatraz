@@ -31,6 +31,8 @@ public class Inventario {
     }
 
     public boolean aggiungiOggetti(List<Oggetto> oggetti){
+        if(this.oggetti.size() + oggetti.size() > NUM_MAX_OGGETTI)
+            return false;
         return this.oggetti.addAll(oggetti);
     }
     

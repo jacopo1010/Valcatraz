@@ -8,6 +8,7 @@ import java.util.Map;
 import valcatraz.oggetti.Ascia;
 import valcatraz.oggetti.Attrezzo;
 import valcatraz.oggetti.Materiale;
+import valcatraz.oggetti.Oggetto;
 import valcatraz.personaggi.Giocatore;
 import valcatraz.personaggi.Personaggio;
 import valcatraz.posizioni.Posizione;
@@ -16,7 +17,7 @@ public class Mondo {
 
     private Map<Posizione, Personaggio> personaggi;
     private Map<Posizione, ElementoNaturale> elementiNaturali;
-    private Map<String,List<Materiale>> materiali;
+    private Map<String,List<Oggetto>> materiali;
 
     public Mondo() {
         this.personaggi = new HashMap<>();
@@ -35,13 +36,10 @@ public class Mondo {
         this.aggiungiPersonaggio(player);
     }
 
-     public Map<String, List<Materiale>> getMateriali() {
+     public Map<String, List<Oggetto>> getMateriali() {
         return materiali;
     }
 
-    public void setMateriali(Map<String, List<Materiale>> materiali) {
-        this.materiali = materiali;
-    }
 
     public boolean aggiungiElementoNaturale(ElementoNaturale elem) {
         /*
@@ -97,18 +95,25 @@ public class Mondo {
             return false;
     }
 
-    public void aggiungiMateriali(List<Materiale> materiali){
-         for (Materiale materiale : materiali) {
+    public void aggiungiMateriali(List<? extends Oggetto> materiali){
+         for (Oggetto materiale : materiali) {
               if(this.materiali.containsKey(materiale.getNome())){
                  this.materiali.get(materiale.getNome()).addAll(materiali);  
               }else{
-                List<Materiale> nuovi = new ArrayList<>(materiali);
+                List<Oggetto> nuovi = new ArrayList<>(materiali);
                 this.materiali.put(materiale.getNome(), nuovi);
               }
          }
     }
 
-    public List<Materiale> getMaterialiList(String nome){
+    public boolean rimuoviOggetti(List<? extends Oggetto> materiali){
+        for (Oggetto oggetto : materiali) {
+             return this.materiali.remove(oggetto, materiali);
+        }
+        return false;
+    }
+
+    public List<Oggetto> getMaterialiList(String nome){
         return this.materiali.get(nome);
     }
 
