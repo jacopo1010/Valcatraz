@@ -35,7 +35,7 @@ public class FabbricaDiComandiImpl implements FabbricaDiComandi {
                     comando = new ComandoInventario(io);
                     break;
                 case "prendi":
-                    comando = new ComandoPrendi(io);
+                    comando = new ComandoPrendi(io,parametro);
                     break;
                 case "interagisci":
                     comando = new ComandoInteragisci(io, parametro);

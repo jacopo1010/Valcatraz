@@ -4,7 +4,6 @@ import java.util.Objects;
 
 import valcatraz.inventario.Inventario;
 import valcatraz.oggetti.Attrezzo;
-import valcatraz.posizioni.Direzione;
 import valcatraz.posizioni.Posizione;
 import valcatraz.terreno.ElementoNaturale;
 import valcatraz.terreno.Mondo;
@@ -21,8 +20,8 @@ public class Giocatore extends Personaggio {
      * @param posizione
      * @param mondo
      * 
-     *                  pongo attrezzoInMano = null poiché all'inizio di una partita
-     *                  il player non ha nulla!
+     * pongo attrezzoInMano = null poiché all'inizio di una partita
+     * il player non ha nulla!
      */
 
     public Giocatore(String name, Posizione posizione, Mondo mondo) {
@@ -36,8 +35,10 @@ public class Giocatore extends Personaggio {
         if (elementoNaturale != null) {
             if (this.attrezzoInMano == null) {
                 elementoNaturale.subisciDanno(1);
+                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
             } else {
                 elementoNaturale.subisciDanno(this.attrezzoInMano.getDanno());
+                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
             }
             return elementoNaturale;
         }
@@ -49,8 +50,10 @@ public class Giocatore extends Personaggio {
         if (personaggio != null) {
             if (this.attrezzoInMano == null) {
                 personaggio.subisciDanno(1);
+                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
             } else {
                 personaggio.subisciDanno(this.attrezzoInMano.getDanno());
+                this.attrezzoInMano.subisciUsuraDaUtilizzo(1);
             }
             return personaggio;
         }

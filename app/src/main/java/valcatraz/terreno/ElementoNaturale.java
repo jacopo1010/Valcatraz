@@ -11,19 +11,21 @@ public class ElementoNaturale {
     private int vita;
     private final String nome;
     private final Posizione posizione;
+    private final Mondo mondo;
     private List<Materiale> materiali;
     
 
-    public ElementoNaturale(int vita, String nome,List<Materiale> materiali,Posizione posizione) {
+    public ElementoNaturale(int vita, String nome,List<Materiale> materiali,Posizione posizione,Mondo mondo) {
         this.vita = vita;
         this.nome = nome;
         this.posizione = posizione;
+        this.mondo = mondo;
         this.materiali = new ArrayList<>(materiali);
     }
 
     public void subisciDanno(int danno) {
         this.vita -= danno;
-        if (this.vita < 0){
+        if (this.vita < 0 || this.isDistrutto()){
             this.vita = 0;
             this.rilasciaMateriali();
         }
@@ -45,12 +47,16 @@ public class ElementoNaturale {
         return posizione;
     }
 
-    private List<Materiale> rilasciaMateriali() {
-        if (this.isDistrutto() == false)
-            return new ArrayList<>();
+    private void rilasciaMateriali() {
         List<Materiale> copia = new ArrayList<>(this.materiali);
         this.materiali.clear();
-        return copia;
+        this.mondo.aggiungiMateriali(copia);
     }
+
+    public Mondo getMondo() {
+        return mondo;
+    }
+
+    
 
 }

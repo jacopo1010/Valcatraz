@@ -1,5 +1,6 @@
 package valcatraz.terreno;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,10 +16,12 @@ public class Mondo {
 
     private Map<Posizione, Personaggio> personaggi;
     private Map<Posizione, ElementoNaturale> elementiNaturali;
+    private Map<String,List<Materiale>> materiali;
 
     public Mondo() {
         this.personaggi = new HashMap<>();
         this.elementiNaturali = new HashMap<>();
+        this.materiali = new HashMap<>();
         this.create();
     }
 
@@ -27,9 +30,17 @@ public class Mondo {
         Giocatore player = new Giocatore("player", new Posizione(0, 0),this);
         player.setAttrezzoInMano(ascia);
         List<Materiale> materiali = List.of(new Materiale("legno", "legno di quercia"),new Materiale("legno", "legno di quercia"));
-        ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2));
+        ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2),this);
         this.aggiungiElementoNaturale(albero);
         this.aggiungiPersonaggio(player);
+    }
+
+     public Map<String, List<Materiale>> getMateriali() {
+        return materiali;
+    }
+
+    public void setMateriali(Map<String, List<Materiale>> materiali) {
+        this.materiali = materiali;
     }
 
     public boolean aggiungiElementoNaturale(ElementoNaturale elem) {
@@ -86,6 +97,23 @@ public class Mondo {
             return false;
     }
 
+    public void aggiungiMateriali(List<Materiale> materiali){
+         for (Materiale materiale : materiali) {
+              if(this.materiali.containsKey(materiale.getNome())){
+                 this.materiali.get(materiale.getNome()).addAll(materiali);  
+              }else{
+                List<Materiale> nuovi = new ArrayList<>(materiali);
+                this.materiali.put(materiale.getNome(), nuovi);
+              }
+         }
+    }
+
+    public List<Materiale> getMaterialiList(String nome){
+        return this.materiali.get(nome);
+    }
+
+   
+    
     
 
 }

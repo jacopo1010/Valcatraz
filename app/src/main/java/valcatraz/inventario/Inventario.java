@@ -29,6 +29,10 @@ public class Inventario {
         }
         return false;
     }
+
+    public boolean aggiungiOggetti(List<Oggetto> oggetti){
+        return this.oggetti.addAll(oggetti);
+    }
     
 
 }
