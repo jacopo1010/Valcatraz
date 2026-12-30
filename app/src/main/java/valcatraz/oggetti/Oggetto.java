@@ -55,6 +55,12 @@ public abstract class Oggetto {
         return this.id.equals(other.getId());
     }
 
+
+    @Override
+    public String toString() {
+        return "Oggetto [id=" + id + ", nome=" + nome + ", descrizione=" + descrizione + "]";
+    }
+
     
 
 }

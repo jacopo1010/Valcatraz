@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import valcatraz.oggetti.Ascia;
 import valcatraz.oggetti.Attrezzo;
@@ -17,7 +18,7 @@ public class Mondo {
 
     private Map<Posizione, Personaggio> personaggi;
     private Map<Posizione, ElementoNaturale> elementiNaturali;
-    private Map<String,List<Oggetto>> materiali;
+    private Map<String, List<Oggetto>> materiali;
 
     public Mondo() {
         this.personaggi = new HashMap<>();
@@ -26,20 +27,20 @@ public class Mondo {
         this.create();
     }
 
-    private void create(){
+    private void create() {
         Attrezzo ascia = new Ascia();
-        Giocatore player = new Giocatore("player", new Posizione(0, 0),this);
+        Giocatore player = new Giocatore("player", new Posizione(0, 0), this);
         player.setAttrezzoInMano(ascia);
-        List<Materiale> materiali = List.of(new Materiale("legno", "legno di quercia"),new Materiale("legno", "legno di quercia"));
-        ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2),this);
+        List<Materiale> materiali = List.of(new Materiale("legno", "legno di quercia"),
+                new Materiale("legno", "legno di quercia"));
+        ElementoNaturale albero = new ElementoNaturale(8, "albero", materiali, new Posizione(0, 2), this);
         this.aggiungiElementoNaturale(albero);
         this.aggiungiPersonaggio(player);
     }
 
-     public Map<String, List<Oggetto>> getMateriali() {
+    public Map<String, List<Oggetto>> getMateriali() {
         return materiali;
     }
-
 
     public boolean aggiungiElementoNaturale(ElementoNaturale elem) {
         /*
@@ -56,8 +57,8 @@ public class Mondo {
         return this.elementiNaturali.get(posizione);
     }
 
-    public void eliminaElementiNaturali(ElementoNaturale elem){
-         this.elementiNaturali.remove(elem.getPosizione());
+    public void eliminaElementiNaturali(ElementoNaturale elem) {
+        this.elementiNaturali.remove(elem.getPosizione());
     }
 
     public boolean aggiungiPersonaggio(Personaggio personaggio) {
@@ -95,30 +96,28 @@ public class Mondo {
             return false;
     }
 
-    public void aggiungiMateriali(List<? extends Oggetto> materiali){
-         for (Oggetto materiale : materiali) {
-              if(this.materiali.containsKey(materiale.getNome())){
-                 this.materiali.get(materiale.getNome()).addAll(materiali);  
-              }else{
-                List<Oggetto> nuovi = new ArrayList<>(materiali);
-                this.materiali.put(materiale.getNome(), nuovi);
-              }
-         }
+    public void aggiungiMateriali(List<? extends Oggetto> caduti) {
+        for (Oggetto caduto : caduti) {
+            if (this.materiali.containsKey(caduto.getNome())) {
+                this.materiali.get(caduto.getNome()).add(caduto);
+            } else {
+                List<Oggetto> nuovi = new ArrayList<>(caduti);
+                this.materiali.put(caduto.getNome(), nuovi);
+            }
+        }
     }
 
-    public boolean rimuoviOggetti(List<? extends Oggetto> materiali){
-        for (Oggetto oggetto : materiali) {
-             return this.materiali.remove(oggetto, materiali);
+    public boolean rimuoviOggetti(List<? extends Oggetto> materiali) {
+        if (!materiali.isEmpty() || materiali != null) {
+            for (Oggetto oggetto : materiali) {
+                return this.materiali.remove(oggetto.getNome(), materiali);
+            }
         }
         return false;
     }
 
-    public List<Oggetto> getMaterialiList(String nome){
-        return this.materiali.get(nome);
+    public List<Oggetto> getMaterialiList(String materiale) {
+        return this.materiali.get(materiale);
     }
-
-   
-    
-    
 
 }
