@@ -23,10 +23,10 @@ public class ComandoPrendi implements Comando {
     @Override
     public void esegui(Partita partita) {
         Giocatore player = partita.getMondo().getPlayer();
-        if (this.parametro != null || !this.parametro.isEmpty()) {
+        if (this.parametro != null && !this.parametro.isEmpty()) {
             List<Oggetto> oggetti = partita.getMondo().getMaterialiList(this.parametro);
             if (oggetti == null) {
-                this.io.stampaMessaggio("parametro non valido!");
+                this.io.stampaMessaggio("per terra non c'è nulla...");
             } else {
                 if (player.getInventario().aggiungiOggetti(oggetti) == false) {
                     this.io.stampaMessaggio("Ops! hai l'inventario pieno!");
