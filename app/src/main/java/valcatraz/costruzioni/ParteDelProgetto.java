@@ -34,7 +34,7 @@ public class ParteDelProgetto {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj || this.getClass() != obj.getClass())
+        if (obj == null || this.getClass() != obj.getClass())
             return false;
         ParteDelProgetto other = (ParteDelProgetto) obj;
         return this.id.equals(other.getId());
