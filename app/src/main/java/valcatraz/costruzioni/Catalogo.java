@@ -23,6 +23,10 @@ public class Catalogo {
         this.progettiNelGioco = new ArrayList<>();
     }
 
+    private void create(){
+        
+    }
+
     public List<Progetto> getProgettiNelGioco() {
         return progettiNelGioco;
     }
