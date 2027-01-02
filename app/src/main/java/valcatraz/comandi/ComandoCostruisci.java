@@ -24,7 +24,7 @@ public class ComandoCostruisci implements Comando {
     @Override
     public void esegui(Partita partita) {
          Giocatore player = partita.getMondo().getPlayer();
-        if (this.parametro != null || !this.parametro.isEmpty()) {
+        if (this.parametro != null && !this.parametro.isEmpty()) {
             Progetto progetto = partita.getCatalogo().getProgetto(this.parametro);
             if (progetto != null) {
                 Progetto delPlayer = player.getInventario().getProgetto(progetto);
