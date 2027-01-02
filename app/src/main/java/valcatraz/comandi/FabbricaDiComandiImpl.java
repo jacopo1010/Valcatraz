@@ -43,6 +43,9 @@ public class FabbricaDiComandiImpl implements FabbricaDiComandi {
                 case "mena":
                     comando = new ComandoMena(io, parametro);
                     break;
+                case "costruisci":
+                    comando = new ComandoCostruisci(io, parametro);
+                    break;
                 default:
                     comando = new ComandoNonValido(io);
                     break;

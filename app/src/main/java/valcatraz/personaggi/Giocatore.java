@@ -2,6 +2,8 @@ package valcatraz.personaggi;
 
 import java.util.Objects;
 
+import valcatraz.costruzioni.Edificio;
+import valcatraz.costruzioni.Progetto;
 import valcatraz.inventario.Inventario;
 import valcatraz.oggetti.Attrezzo;
 import valcatraz.posizioni.Posizione;
@@ -61,6 +63,11 @@ public class Giocatore extends Personaggio {
             }
             return personaggio;
         }
+        return null;
+    }
+
+    /* da completare! */
+    public Edificio costruisci(Progetto progetto){
         return null;
     }
 

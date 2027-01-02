@@ -2,9 +2,9 @@ package valcatraz.inventario;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
+import valcatraz.costruzioni.Progetto;
 import valcatraz.oggetti.Oggetto;
 
 public class Inventario {
@@ -41,5 +41,13 @@ public class Inventario {
         return this.oggetti.remove(oggetto);
     }
 
+    public Progetto getProgetto(Progetto progetto) {
+        for (Oggetto oggetto : oggetti) {
+            if (oggetto instanceof Progetto && oggetto.equals(progetto)) {
+                return (Progetto) oggetto;
+            }
+        }
+        return null;
+    }
 
 }

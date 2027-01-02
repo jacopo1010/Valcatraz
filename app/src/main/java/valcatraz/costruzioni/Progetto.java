@@ -4,28 +4,36 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class Progetto {
+import valcatraz.oggetti.Oggetto;
 
-   private final String nome;
-   private final String descrizione;
+public class Progetto extends Oggetto{
+
+   private final int numeroProgetti;
    private List<ParteDelProgetto> parti;
    private Map<String,Integer> materiali;
    
    
-   public Progetto(String nome, String descrizione, Map<String,Integer> materiali) {
-    this.nome = nome;
-    this.descrizione = descrizione;
+   public Progetto(String nome, String descrizione, int numeroProgetti, Map<String,Integer> materiali) {
+    super(nome, descrizione);
+    this.numeroProgetti = numeroProgetti;
     this.materiali = materiali;
-    this.parti = new ArrayList<>();
+    this.parti = new ArrayList<>(this.numeroProgetti);
    }
 
-   public String getNome() {
-    return nome;
-   }
 
-   public String getDescrizione() {
-    return descrizione;
+   /**
+    * Un progetto è composto da 1 a N parti di progetto.
+    * Quindi dovrebbe conoscere quali parti creare
+    * N.B: metodo ancora da finire.(ci devo ragionare)
+    * 
+    * @see ParteDelProgetto
+    * @return
+    */ 
+   private void createPartiDelProgetto(){
+
    }
+   
+   
 
    public List<ParteDelProgetto> getParti() {
     return parti;
@@ -39,9 +47,12 @@ public class Progetto {
     return materiali;
    }
 
-   public void setMateriali(Map<String,Integer> materiali) {
-    this.materiali = materiali;
+
+   public int getNumeroProgetti() {
+      return numeroProgetti;
    }
+
+   
 
 
    

@@ -24,9 +24,9 @@ public class Catalogo {
     }
 
     private void create() {
-        this.progettiNelGioco.add(new Progetto("parete", "una semplice parete di legno",
+        this.progettiNelGioco.add(new Progetto("parete", "una semplice parete di legno",1,
                 Map.of("legno", 1)));
-        this.progettiNelGioco.add(new Progetto("porta", "una porta di legno con i cardini di ferro",
+        this.progettiNelGioco.add(new Progetto("porta", "una porta di legno con i cardini di ferro",5,
                 Map.of("legno", 3, "ferro", 1)));
     }
 
@@ -34,9 +34,6 @@ public class Catalogo {
         return progettiNelGioco;
     }
 
-    public void setProgettiNelGioco(List<Progetto> progettiNelGioco) {
-        this.progettiNelGioco = progettiNelGioco;
-    }
 
     public Progetto getProgetto(String nomeProgetto) {
         for (Progetto progetto : progettiNelGioco) {

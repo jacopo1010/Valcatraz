@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
+import valcatraz.costruzioni.Edificio;
 import valcatraz.oggetti.Ascia;
 import valcatraz.oggetti.Attrezzo;
 import valcatraz.oggetti.Materiale;
@@ -19,11 +19,13 @@ public class Mondo {
     private Map<Posizione, Personaggio> personaggi;
     private Map<Posizione, ElementoNaturale> elementiNaturali;
     private Map<String, List<Oggetto>> materiali;
+    private Map<Posizione, Edificio> edifici;
 
     public Mondo() {
         this.personaggi = new HashMap<>();
         this.elementiNaturali = new HashMap<>();
         this.materiali = new HashMap<>();
+        this.edifici = new HashMap<>();
         this.create();
     }
 
@@ -90,7 +92,7 @@ public class Mondo {
     }
 
     public boolean isPosizioneOccupata(Posizione posizione) {
-        if (this.elementiNaturali.containsKey(posizione) || this.personaggi.containsKey(posizione))
+        if (this.elementiNaturali.containsKey(posizione) || this.personaggi.containsKey(posizione) || this.edifici.containsKey(posizione))
             return true;
         else
             return false;
@@ -119,6 +121,13 @@ public class Mondo {
 
     public List<Oggetto> getMaterialiList(String materiale) {
         return this.materiali.get(materiale);
+    }
+
+    public boolean addEdificio(Edificio edificio) {
+        if (!this.isPosizioneOccupata(edificio.getPosizione())) {
+            this.edifici.put(edificio.getPosizione(), edificio);
+        } 
+        return false;
     }
 
 }
