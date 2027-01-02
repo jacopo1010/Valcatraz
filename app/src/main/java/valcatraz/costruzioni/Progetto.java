@@ -2,18 +2,17 @@ package valcatraz.costruzioni;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import valcatraz.oggetti.Materiale;
+import java.util.Map;
 
 public class Progetto {
 
    private final String nome;
    private final String descrizione;
    private List<ParteDelProgetto> parti;
-   private List<Materiale> materiali;
+   private Map<String,Integer> materiali;
    
    
-   public Progetto(String nome, String descrizione, List<Materiale> materiali) {
+   public Progetto(String nome, String descrizione, Map<String,Integer> materiali) {
     this.nome = nome;
     this.descrizione = descrizione;
     this.materiali = materiali;
@@ -36,11 +35,11 @@ public class Progetto {
     this.parti = parti;
    }
 
-   public List<Materiale> getMateriali() {
+   public Map<String, Integer> getMateriali() {
     return materiali;
    }
 
-   public void setMateriali(List<Materiale> materiali) {
+   public void setMateriali(Map<String,Integer> materiali) {
     this.materiali = materiali;
    }
 
